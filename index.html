@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookieAI – Enterprise Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Google Cloud / Stripe Inspired Palette */
+            --white: #ffffff;
+            --bg-subtle: #f9fafb;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --primary: #1a73e8; /* Google Blue */
+            --border: #e5e7eb;
+            --success-bg: #e6f4ea;
+            --success-text: #137333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TOP NAVIGATION */
+        nav {
+            height: 64px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        /* LAYOUT */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        header {
+            margin-bottom: 56px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 650px;
+        }
+
+        /* SECTION STYLING */
+        section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        /* CARD GRIDS */
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* SYSTEM FLOW LIST */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pipeline-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--bg-subtle);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .pipeline-item::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 16px;
+        }
+
+        /* STATUS BOX */
+        .status-box {
+            background-color: var(--success-bg);
+            border: 1px solid rgba(19, 115, 51, 0.1);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 64px;
+        }
+
+        .status-tag {
+            background: var(--success-text);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .status-box p {
+            color: var(--success-text);
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .btn-deploy {
+            margin-top: 24px;
+            background: var(--text-main);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-deploy:hover {
+            background: #000;
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            h1 { font-size: 28px; }
+            .wrapper { padding: 32px 20px; }
+            nav { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Cookie<span>AI</span></div>
+    </nav>
+
+    <div class="wrapper">
+        
+        <header>
+            <h1>System Architecture</h1>
+            <p class="subtitle">A secure, high-concurrency infrastructure for real-time cookie tracking and visitor analytics.</p>
+        </header>
+
+        <section>
+            <span class="section-title">Deployment Flow</span>
+            <div class="pipeline">
+                <div class="pipeline-item">User Handshake & Session Auth</div>
+                <div class="pipeline-item">Project Workspace Initialization</div>
+                <div class="pipeline-item">Client-Side Script Injection</div>
+                <div class="pipeline-item">Real-time Event Ingestion</div>
+                <div class="pipeline-item">Node.js Stream Processing</div>
+                <div class="pipeline-item">Unified Dashboard Visualization</div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-title">Core Technology Stack</span>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Frontend Architecture</h3>
+                    <p>React 18 with Vite, featuring protected routes and a modular feature-based folder structure.</p>
+                </div>
+                <div class="card">
+                    <h3>Backend Infrastructure</h3>
+                    <p>Node.js & Express engine powered by MongoDB and JWT-based identity management.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-title">Engine Features</span>
+            <div class="grid grid-3">
+                <div class="card">
+                    <h3>Live Tracking</h3>
+                    <p>Instantaneous visitor hit logging.</p>
+                </div>
+                <div class="card">
+                    <h3>Consent UI</h3>
+                    <p>Automated cookie compliance.</p>
+                </div>
+                <div class="card">
+                    <h3>Geo Analytics</h3>
+                    <p>IP-based location intelligence.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="status-box">
+            <span class="status-tag">READY FOR SCALE</span>
+            <p>System core is stable. The current architecture supports high-concurrency event ingestion. Next sprint focuses on <strong>AES-256 data encryption</strong> and <strong>automated report delivery</strong>.</p>
+            
+            <button class="btn-deploy" onclick="alert('System Scaling Initiated...')">
+                Deploy to Production
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>
