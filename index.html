@@ -1,282 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CookieAI – Enterprise Docs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            /* Google Cloud / Stripe Inspired Palette */
-            --white: #ffffff;
-            --bg-subtle: #f9fafb;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --primary: #1a73e8; /* Google Blue */
-            --border: #e5e7eb;
-            --success-bg: #e6f4ea;
-            --success-text: #137333;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CookieAI – System Dashboard</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            background-color: var(--white);
-            color: var(--text-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --primary:#1a73e8;
+  --green:#16a34a;
+  --orange:#ea580c;
+}
 
-        /* TOP NAVIGATION */
-        nav {
-            height: 64px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            padding: 0 32px;
-            background: var(--white);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
 
-        .logo {
-            font-weight: 700;
-            font-size: 18px;
-            letter-spacing: -0.5px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+body{background:var(--bg);color:var(--text)}
 
-        .logo span { color: var(--primary); }
+nav{
+  height:64px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  padding:0 30px;
+}
 
-        /* LAYOUT */
-        .wrapper {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 48px 24px;
-        }
+.logo{font-weight:700}
+.logo span{color:var(--primary)}
 
-        header {
-            margin-bottom: 56px;
-        }
+.wrapper{
+  max-width:1100px;
+  margin:auto;
+  padding:50px 20px;
+}
 
-        h1 {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
+h1{font-size:34px;margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:40px}
 
-        .subtitle {
-            font-size: 18px;
-            color: var(--text-muted);
-            max-width: 650px;
-        }
+/* GRID */
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 
-        /* SECTION STYLING */
-        section {
-            margin-bottom: 48px;
-        }
+/* CARD */
+.card{
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:10px;
+  background:#fff;
+}
 
-        .section-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 24px;
-            display: block;
-        }
+/* SECTION */
+.section-title{
+  font-size:13px;
+  color:var(--primary);
+  margin-bottom:20px;
+  text-transform:uppercase;
+  font-weight:600;
+}
 
-        /* CARD GRIDS */
-        .grid {
-            display: grid;
-            gap: 16px;
-        }
+/* FLOW */
+.pipeline-item{
+  padding:12px;
+  background:#f9fafb;
+  border-radius:8px;
+  margin-bottom:8px;
+}
 
-        .grid-3 { grid-template-columns: repeat(3, 1fr); }
-        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+/* PROGRESS */
+.progress{
+  height:8px;
+  background:#eee;
+  border-radius:6px;
+  overflow:hidden;
+  margin:8px 0;
+}
+.fill{height:100%;border-radius:6px}
+.blue{background:var(--primary)}
+.green{background:var(--green)}
+.orange{background:var(--orange)}
 
-        .card {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            background: var(--white);
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
+small{color:var(--muted)}
 
-        .card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .card p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* SYSTEM FLOW LIST */
-        .pipeline {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .pipeline-item {
-            display: flex;
-            align-items: center;
-            padding: 14px 18px;
-            background: var(--bg-subtle);
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid var(--border);
-        }
-
-        .pipeline-item::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-            margin-right: 16px;
-        }
-
-        /* STATUS BOX */
-        .status-box {
-            background-color: var(--success-bg);
-            border: 1px solid rgba(19, 115, 51, 0.1);
-            border-radius: 12px;
-            padding: 32px;
-            margin-top: 64px;
-        }
-
-        .status-tag {
-            background: var(--success-text);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            display: inline-block;
-        }
-
-        .status-box p {
-            color: var(--success-text);
-            font-weight: 500;
-            font-size: 16px;
-        }
-
-        .btn-deploy {
-            margin-top: 24px;
-            background: var(--text-main);
-            color: var(--white);
-            padding: 12px 24px;
-            border-radius: 6px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-deploy:hover {
-            background: #000;
-        }
-
-        /* MOBILE OPTIMIZATION */
-        @media (max-width: 768px) {
-            .grid-3, .grid-2 { grid-template-columns: 1fr; }
-            h1 { font-size: 28px; }
-            .wrapper { padding: 32px 20px; }
-            nav { padding: 0 20px; }
-        }
-    </style>
+/* STATUS */
+.status{
+  margin-top:40px;
+  padding:25px;
+  background:#ecfdf5;
+  border-radius:12px;
+  border:1px solid #d1fae5;
+}
+</style>
 </head>
+
 <body>
 
-    <nav>
-        <div class="logo">Cookie<span>AI</span></div>
-    </nav>
+<nav>
+  <div class="logo">Cookie<span>AI</span></div>
+</nav>
 
-    <div class="wrapper">
-        
-        <header>
-            <h1>System Architecture</h1>
-            <p class="subtitle">A secure, high-concurrency infrastructure for real-time cookie tracking and visitor analytics.</p>
-        </header>
+<div class="wrapper">
 
-        <section>
-            <span class="section-title">Deployment Flow</span>
-            <div class="pipeline">
-                <div class="pipeline-item">User Handshake & Session Auth</div>
-                <div class="pipeline-item">Project Workspace Initialization</div>
-                <div class="pipeline-item">Client-Side Script Injection</div>
-                <div class="pipeline-item">Real-time Event Ingestion</div>
-                <div class="pipeline-item">Node.js Stream Processing</div>
-                <div class="pipeline-item">Unified Dashboard Visualization</div>
-            </div>
-        </section>
+<h1>System Overview</h1>
+<p class="subtitle">Full-stack analytics tracking platform (SaaS architecture)</p>
 
-        <section>
-            <span class="section-title">Core Technology Stack</span>
-            <div class="grid grid-2">
-                <div class="card">
-                    <h3>Frontend Architecture</h3>
-                    <p>React 18 with Vite, featuring protected routes and a modular feature-based folder structure.</p>
-                </div>
-                <div class="card">
-                    <h3>Backend Infrastructure</h3>
-                    <p>Node.js & Express engine powered by MongoDB and JWT-based identity management.</p>
-                </div>
-            </div>
-        </section>
+<!-- FLOW -->
+<div class="section-title">System Flow</div>
+<div class="card">
+  <div class="pipeline-item">User Login → Authentication</div>
+  <div class="pipeline-item">Create Project → Generate siteId</div>
+  <div class="pipeline-item">Tracking Script → Inject into website</div>
+  <div class="pipeline-item">Visitor Event → Sent to backend</div>
+  <div class="pipeline-item">Processing → Geo + Device + Session</div>
+  <div class="pipeline-item">Dashboard → Real-time analytics</div>
+</div>
 
-        <section>
-            <span class="section-title">Engine Features</span>
-            <div class="grid grid-3">
-                <div class="card">
-                    <h3>Live Tracking</h3>
-                    <p>Instantaneous visitor hit logging.</p>
-                </div>
-                <div class="card">
-                    <h3>Consent UI</h3>
-                    <p>Automated cookie compliance.</p>
-                </div>
-                <div class="card">
-                    <h3>Geo Analytics</h3>
-                    <p>IP-based location intelligence.</p>
-                </div>
-            </div>
-        </section>
+<br/>
 
-        <div class="status-box">
-            <span class="status-tag">READY FOR SCALE</span>
-            <p>System core is stable. The current architecture supports high-concurrency event ingestion. Next sprint focuses on <strong>AES-256 data encryption</strong> and <strong>automated report delivery</strong>.</p>
-            
-            <button class="btn-deploy" onclick="alert('System Scaling Initiated...')">
-                Deploy to Production
-            </button>
-        </div>
+<!-- STACK -->
+<div class="section-title">Technology Stack</div>
+<div class="grid grid-2">
+  <div class="card">
+    <b>Frontend</b>
+    <p>React (Vite), Tailwind, Framer Motion</p>
+  </div>
+  <div class="card">
+    <b>Backend</b>
+    <p>Node.js, Express, MongoDB, JWT</p>
+  </div>
+</div>
 
-    </div>
+<br/>
+
+<!-- FEATURES -->
+<div class="section-title">Modules & Progress</div>
+<div class="grid grid-3">
+
+  <div class="card">
+    <b>Authentication</b>
+    <div class="progress"><div class="fill green" style="width:90%"></div></div>
+    <small>Login, Signup, JWT</small>
+  </div>
+
+  <div class="card">
+    <b>Project System</b>
+    <div class="progress"><div class="fill blue" style="width:85%"></div></div>
+    <small>Multi project handling</small>
+  </div>
+
+  <div class="card">
+    <b>Tracking Engine</b>
+    <div class="progress"><div class="fill blue" style="width:75%"></div></div>
+    <small>Page view, session, events</small>
+  </div>
+
+  <div class="card">
+    <b>Geo IP</b>
+    <div class="progress"><div class="fill orange" style="width:60%"></div></div>
+    <small>Country detection</small>
+  </div>
+
+  <div class="card">
+    <b>Device Detection</b>
+    <div class="progress"><div class="fill green" style="width:80%"></div></div>
+    <small>Mobile, Desktop, OS</small>
+  </div>
+
+  <div class="card">
+    <b>Analytics Dashboard</b>
+    <div class="progress"><div class="fill blue" style="width:85%"></div></div>
+    <small>Charts, tables</small>
+  </div>
+
+  <div class="card">
+    <b>Socket Realtime</b>
+    <div class="progress"><div class="fill orange" style="width:65%"></div></div>
+    <small>Live updates</small>
+  </div>
+
+  <div class="card">
+    <b>Deployment</b>
+    <div class="progress"><div class="fill orange" style="width:70%"></div></div>
+    <small>Render + Vercel</small>
+  </div>
+
+  <div class="card">
+    <b>Security</b>
+    <div class="progress"><div class="fill orange" style="width:55%"></div></div>
+    <small>Validation, protection</small>
+  </div>
+
+</div>
+
+<!-- STATUS -->
+<div class="status">
+  <b>Overall Completion: ~80%</b>
+  <p style="margin-top:10px;color:#065f46">
+    System core is stable and functional. Remaining work includes real-time optimization,
+    security hardening, and production deployment improvements.
+  </p>
+</div>
+
+</div>
 
 </body>
 </html>
