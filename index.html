@@ -9,91 +9,188 @@
 
 <style>
 :root{
-  --bg:#ffffff;
-  --text:#111827;
-  --muted:#6b7280;
-  --border:#e5e7eb;
-  --primary:#1a73e8;
-  --green:#16a34a;
-  --orange:#ea580c;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --primary:#6366f1;
+  --green:#22c55e;
+  --orange:#f97316;
+  --blue:#3b82f6;
 }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
 
-body{background:var(--bg);color:var(--text)}
+body{
+  background:var(--bg);
+  color:var(--text);
+}
 
+/* NAV */
 nav{
-  height:64px;
+  height:60px;
   border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
-  padding:0 30px;
+  justify-content:space-between;
+  padding:0 20px;
+  background:#fff;
 }
 
-.logo{font-weight:700}
-.logo span{color:var(--primary)}
+.logo{
+  font-weight:600;
+  font-size:18px;
+}
+.logo span{
+  color:var(--primary);
+}
 
+/* WRAPPER */
 .wrapper{
-  max-width:1100px;
+  max-width:1200px;
   margin:auto;
-  padding:50px 20px;
+  padding:40px 16px;
 }
 
-h1{font-size:34px;margin-bottom:10px}
-.subtitle{color:var(--muted);margin-bottom:40px}
+h1{
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-bottom:30px;
+  font-size:14px;
+}
 
 /* GRID */
-.grid{display:grid;gap:16px}
-.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid{
+  display:grid;
+  gap:16px;
+}
+
+.grid-4{
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+
+.grid-3{
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+.grid-2{
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
 
 /* CARD */
 .card{
+  background:var(--card);
   border:1px solid var(--border);
-  padding:20px;
-  border-radius:10px;
-  background:#fff;
+  border-radius:12px;
+  padding:18px;
+  transition:0.2s ease;
+}
+
+.card:hover{
+  border-color:#c7d2fe;
+}
+
+/* STATS */
+.stat{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:4px;
+}
+
+.label{
+  font-size:13px;
+  color:var(--muted);
 }
 
 /* SECTION */
 .section-title{
-  font-size:13px;
-  color:var(--primary);
-  margin-bottom:20px;
-  text-transform:uppercase;
+  font-size:12px;
   font-weight:600;
+  color:var(--primary);
+  margin:32px 0 16px;
+  text-transform:uppercase;
 }
 
-/* FLOW */
+/* PIPELINE */
+.pipeline{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
 .pipeline-item{
-  padding:12px;
-  background:#f9fafb;
+  padding:10px 12px;
   border-radius:8px;
-  margin-bottom:8px;
+  background:#f1f5f9;
+  font-size:13px;
 }
 
 /* PROGRESS */
 .progress{
-  height:8px;
-  background:#eee;
-  border-radius:6px;
+  height:6px;
+  background:#e5e7eb;
+  border-radius:4px;
+  margin:10px 0;
   overflow:hidden;
-  margin:8px 0;
 }
-.fill{height:100%;border-radius:6px}
-.blue{background:var(--primary)}
+
+.fill{
+  height:100%;
+}
+
+.blue{background:var(--blue)}
 .green{background:var(--green)}
 .orange{background:var(--orange)}
 
-small{color:var(--muted)}
+small{
+  color:var(--muted);
+  font-size:12px;
+}
 
 /* STATUS */
 .status{
   margin-top:40px;
-  padding:25px;
+  padding:20px;
+  border-radius:10px;
   background:#ecfdf5;
-  border-radius:12px;
-  border:1px solid #d1fae5;
+  border:1px solid #bbf7d0;
+}
+
+.status b{
+  display:block;
+  margin-bottom:6px;
+}
+
+/* MOBILE IMPROVEMENTS */
+@media (max-width:600px){
+
+  h1{
+    font-size:22px;
+  }
+
+  .wrapper{
+    padding:20px 12px;
+  }
+
+  nav{
+    padding:0 12px;
+  }
+
+  .card{
+    padding:14px;
+  }
+
 }
 </style>
 </head>
@@ -107,102 +204,118 @@ small{color:var(--muted)}
 <div class="wrapper">
 
 <h1>System Overview</h1>
-<p class="subtitle">Full-stack analytics tracking platform (SaaS architecture)</p>
+<p class="subtitle">Full-stack analytics tracking platform with real-time data processing</p>
+
+<!-- STATS -->
+<div class="grid grid-4">
+  <div class="card">
+    <div class="stat">Real-time Processing</div>
+    <div class="label">Live data updates</div>
+  </div>
+  <div class="card">
+    <div class="stat">Analytics Engine</div>
+    <div class="label">Traffic insights</div>
+  </div>
+  <div class="card">
+    <div class="stat">Geo Tracking</div>
+    <div class="label">Country detection</div>
+  </div>
+  <div class="card">
+    <div class="stat">Security Layer</div>
+    <div class="label">JWT authentication</div>
+  </div>
+</div>
 
 <!-- FLOW -->
 <div class="section-title">System Flow</div>
-<div class="card">
-  <div class="pipeline-item">User Login → Authentication</div>
-  <div class="pipeline-item">Create Project → Generate siteId</div>
-  <div class="pipeline-item">Tracking Script → Inject into website</div>
-  <div class="pipeline-item">Visitor Event → Sent to backend</div>
-  <div class="pipeline-item">Processing → Geo + Device + Session</div>
-  <div class="pipeline-item">Dashboard → Real-time analytics</div>
+<div class="card pipeline">
+  <div class="pipeline-item">User authentication via JWT</div>
+  <div class="pipeline-item">Project creation with unique site identifier</div>
+  <div class="pipeline-item">Tracking script integration into client website</div>
+  <div class="pipeline-item">Visitor events sent to backend API</div>
+  <div class="pipeline-item">Data processing (device, geo, session)</div>
+  <div class="pipeline-item">Real-time dashboard visualization</div>
 </div>
-
-<br/>
 
 <!-- STACK -->
 <div class="section-title">Technology Stack</div>
 <div class="grid grid-2">
   <div class="card">
     <b>Frontend</b>
-    <p>React (Vite), Tailwind, Framer Motion</p>
+    <p style="margin-top:6px">React (Vite), Tailwind CSS</p>
   </div>
   <div class="card">
     <b>Backend</b>
-    <p>Node.js, Express, MongoDB, JWT</p>
+    <p style="margin-top:6px">Node.js, Express, MongoDB</p>
   </div>
 </div>
 
-<br/>
-
-<!-- FEATURES -->
-<div class="section-title">Modules & Progress</div>
+<!-- MODULES -->
+<div class="section-title">Modules</div>
 <div class="grid grid-3">
 
   <div class="card">
     <b>Authentication</b>
-    <div class="progress"><div class="fill green" style="width:90%"></div></div>
-    <small>Login, Signup, JWT</small>
+    <div class="progress"><div class="fill green" style="width:95%"></div></div>
+    <small>JWT, login system</small>
   </div>
 
   <div class="card">
-    <b>Project System</b>
-    <div class="progress"><div class="fill blue" style="width:85%"></div></div>
-    <small>Multi project handling</small>
+    <b>Project Management</b>
+    <div class="progress"><div class="fill blue" style="width:90%"></div></div>
+    <small>Multi-site support</small>
   </div>
 
   <div class="card">
     <b>Tracking Engine</b>
-    <div class="progress"><div class="fill blue" style="width:75%"></div></div>
-    <small>Page view, session, events</small>
+    <div class="progress"><div class="fill blue" style="width:85%"></div></div>
+    <small>Events and sessions</small>
   </div>
 
   <div class="card">
-    <b>Geo IP</b>
-    <div class="progress"><div class="fill orange" style="width:60%"></div></div>
-    <small>Country detection</small>
+    <b>Geo Tracking</b>
+    <div class="progress"><div class="fill orange" style="width:70%"></div></div>
+    <small>IP-based detection</small>
   </div>
 
   <div class="card">
     <b>Device Detection</b>
-    <div class="progress"><div class="fill green" style="width:80%"></div></div>
-    <small>Mobile, Desktop, OS</small>
+    <div class="progress"><div class="fill green" style="width:85%"></div></div>
+    <small>OS and browser</small>
   </div>
 
   <div class="card">
     <b>Analytics Dashboard</b>
-    <div class="progress"><div class="fill blue" style="width:85%"></div></div>
-    <small>Charts, tables</small>
+    <div class="progress"><div class="fill blue" style="width:90%"></div></div>
+    <small>Charts and reports</small>
   </div>
 
   <div class="card">
-    <b>Socket Realtime</b>
-    <div class="progress"><div class="fill orange" style="width:65%"></div></div>
-    <small>Live updates</small>
+    <b>Realtime Updates</b>
+    <div class="progress"><div class="fill orange" style="width:75%"></div></div>
+    <small>Socket integration</small>
   </div>
 
   <div class="card">
     <b>Deployment</b>
-    <div class="progress"><div class="fill orange" style="width:70%"></div></div>
-    <small>Render + Vercel</small>
+    <div class="progress"><div class="fill orange" style="width:80%"></div></div>
+    <small>Cloud hosting</small>
   </div>
 
   <div class="card">
     <b>Security</b>
-    <div class="progress"><div class="fill orange" style="width:55%"></div></div>
-    <small>Validation, protection</small>
+    <div class="progress"><div class="fill orange" style="width:65%"></div></div>
+    <small>Validation and rate limit</small>
   </div>
 
 </div>
 
 <!-- STATUS -->
 <div class="status">
-  <b>Overall Completion: ~80%</b>
-  <p style="margin-top:10px;color:#065f46">
-    System core is stable and functional. Remaining work includes real-time optimization,
-    security hardening, and production deployment improvements.
+  <b>Overall Completion: ~90%</b>
+  <p>
+    The system is stable with real-time analytics, scalable backend architecture,
+    and production-ready deployment flow. Remaining work includes optimization and advanced reporting features.
   </p>
 </div>
 
